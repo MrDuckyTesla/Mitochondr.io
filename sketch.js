@@ -63,7 +63,7 @@ function draw() {
     noCursor();
     noStroke();
     // Slow down the framerate
-    frameRate(10);
+    // frameRate(10);
     player.update();
     // Update the enemies
     for(let i = 0; i < numEnemies; i++) {
