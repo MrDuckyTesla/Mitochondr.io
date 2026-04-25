@@ -1,8 +1,7 @@
   class Player {
   constructor(menu) {
     // Creating varables for class
-    // this.playerName = "PLAYER";
-    this.playerName = "Player"
+    this.playerName = "PLAYER"
     this.x = width/2;
     this.prevX = 0
     this.y = height/2;
@@ -18,7 +17,6 @@
     this.level = this.sizeSub/100 + 1;
   }
   show() {
-    noStroke();
     // The difference between the prevous X, and your current X
     let deltaX = this.prevX - this.x;
     // Determines the player of the enemy using atlan2
@@ -54,51 +52,20 @@
     if (this.h >= 60) {
       this.h = 60;
     }
-    // Create body with graident, unless is the playerName is "tesla", then make Tesla
-    if (player.playerName.toLowerCase() == "tesla") {
-      // Create Tesla
-      player.color = [111, 111, 255];
-      // fill(111, 111, 255);
-      fill(0, 0, 89);
-      ellipse(0, 0, this.w+this.size/2, this.h+this.size/2);
-      fill(70, 70, 255);
-      ellipse(0, 0, this.w+this.size/(3/2), this.h+this.size/(3/2));
-      fill(111, 111, 255);
-      ellipse(0, 0,this.w+this.size/4, this.h+this.size/4);
-      fill(145, 145, 255);
-      ellipse(0, 0, this.w+this.size/8, this.h+this.size/8);
-    }
-    else {
-      // Create body with graident
-      for (let counter = round(this.size - this.sizeSub); counter != 0; counter --) {
-        fill((this.color[0] - counter), (this.color[1] - counter), (this.color[2] - counter));
-        ellipse(this.x - this.x, this.y - this.y, this.w+counter/2, this.h+counter/2);
-      }
+    // Create body with graident
+    for (let counter = round(this.size - this.sizeSub); counter != 0; counter --) {
+      fill((this.color[0] - counter), (this.color[1] - counter), (this.color[2] - counter));
+      ellipse(this.x - this.x, this.y - this.y, this.w+counter/2, this.h+counter/2);
     }
     // Create eyes
-    if (player.playerName.toLowerCase() == "tesla") {
-      strokeWeight(5);
-      stroke(0, 0, 89);
-      fill (255, 129, 135);
-      if (this.vel < 0) {
-        rect(-this.vel/3, -this.h - deltaX -(this.h*2.3-this.h*2)/2, this.w/3, this.h*2.3);
-        // line(this.vel/1.5, -this.h -(this.h*2.3-this.h*2)/2.3, 0, 0);
-      }
-      else {
-        rect(this.vel/3, -this.h + deltaX -(this.h*2.3-this.h*2)/2, this.w/3, this.h*2.3);
-      }
-      noStroke();
+    fill(0);
+    if (this.vel < 0) {
+      circle(this.x - this.x + this.vel, this.y + (this.w+this.h)/6 - this.y + deltaX, (this.w+this.h)/6);
+      circle(this.x - this.x + this.vel, this.y - (this.w+this.h)/6 - this.y + deltaX, (this.w+this.h)/6);
     }
     else {
-      fill(0);
-      if (this.vel < 0) {
-        circle(this.vel, this.y + (this.w+this.h)/6 - this.y + deltaX, (this.w+this.h)/6);
-        circle(this.vel, this.y - (this.w+this.h)/6 - this.y + deltaX, (this.w+this.h)/6);
-      }
-      else {
-        circle(-this.vel, this.y + (this.w+this.h)/6 - this.y + deltaX, (this.w+this.h)/6);
-        circle(-this.vel, this.y - (this.w+this.h)/6 - this.y + deltaX, (this.w+this.h)/6);
-      }
+      circle(this.x - this.x - this.vel, this.y + (this.w+this.h)/6 - this.y + deltaX, (this.w+this.h)/6);
+      circle(this.x - this.x - this.vel, this.y - (this.w+this.h)/6 - this.y + deltaX, (this.w+this.h)/6);
     }
     pop();
     // Return state before translating/rotating

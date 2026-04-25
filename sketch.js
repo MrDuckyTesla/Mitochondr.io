@@ -20,8 +20,6 @@
 // Make collision ELLIPSE shaped... (Impossable)
 // Add Jake/Cade rage mode (60 FPS)
 // Add Mexican mode apparently, IDK, Noah told me to
-// Add 3d mode, seizue mode, rng mode, and tesla mode
-// Add more logic to enemy, so its not just binary with coords (give it 2 coords, with one being its main/closest target, and another being its main/closest enemy)
 
 let player, enemies = [], numEnemies = 7, uniqueID = 0;
 
@@ -62,8 +60,16 @@ function draw() {
   if (menu.play) {
     noCursor();
     noStroke();
-    // Slow down the framerate
-    frameRate(10);
+    // If the players name is "jake" or "cade", speed up the Framerate
+    if (player.playerName.toLowerCase() == "jake" || player.playerName.toLowerCase() == "cade") {
+      // Quicken the framerate
+      frameRate(60);
+    }
+    // Else, keep it at 30
+    else {
+      // Slow down the framerate
+      frameRate(30);
+    }
     player.update();
     // Update the enemies
     for(let i = 0; i < numEnemies; i++) {
@@ -90,7 +96,7 @@ function draw() {
       if (player.playerName.toLowerCase() != "mrduckytesla") {
         if (player.playerName.toLowerCase() != "mdt") {
           // If the player is dead
-          if (enemies[i].collision() == "true" && player.playerName.toLowerCase() != "tesla") {
+          if (enemies[i].collision() == "true") {
             textSize(100);
             textAlign(CENTER);
             fill("rgb(255, 0, 0)");
